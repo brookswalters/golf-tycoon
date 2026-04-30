@@ -45,8 +45,8 @@ export const REP_GAIN_PER_HAPPY_ROUND = 0.08;
 export const REP_LOSS_BAD_CONDITION = 0.5;
 export const REP_LOSS_BAD_WEATHER_OPEN = 0.3;
 
-export const PHASE2_REP_REQUIRED = 60;
-export const PHASE2_CASH_REQUIRED = 25000;
+export const PHASE2_REP_REQUIRED = 55;
+export const PHASE2_CASH_REQUIRED = 12000;
 
 export const INITIAL_HOLE_PAR = 3;
 export const INITIAL_HOLE_YARDAGES = [145, 160, 120, 175, 135, 155, 110, 165, 140];

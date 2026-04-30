@@ -22,13 +22,14 @@
 - Auto-save / load / new game
 - Phase 2 unlock detection
 
-**Unlock condition:** Cash ≥ $25,000 AND Reputation ≥ 60
+**Unlock condition:** Cash ≥ $12,000 AND Reputation ≥ 55
 
 ## Balance Changelog
 
 | Date | Change | Reason |
 |------|--------|--------|
 | v1.0 | Initial values from spec | Baseline |
+| v1.1 | Phase 2 unlock: $25k → $12k cash, rep 60 → 55 | No upgrades in Phase 1 means no cash sink — target was too extreme for a no-upgrade run |
 
 ## Open Questions / TODOs
 

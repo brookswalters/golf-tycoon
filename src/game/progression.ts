@@ -13,7 +13,7 @@ export function getPhaseGoal(state: GameState) {
   const course = state.courses.find(c => c.id === state.activeCourseId)!;
   return {
     label: 'Expand to 18 Holes',
-    description: 'Reach $25,000 cash and 60 reputation to unlock the full course expansion.',
+    description: 'Reach $12,000 cash and 55 reputation to unlock the full course expansion.',
     milestones: [
       {
         label: 'Cash',
