@@ -10,6 +10,7 @@ import { HoleDetailPanel } from './components/HoleDetailPanel';
 import { StaffPanel } from './components/StaffPanel';
 import { HirePanel } from './components/HirePanel';
 import { ExpansionPanel } from './components/ExpansionPanel';
+import { BuildingsPanel } from './components/BuildingsPanel';
 
 function SaveMenu() {
   const [open, setOpen] = useState(false);
@@ -46,6 +47,7 @@ type Tab = 'course' | 'manage' | 'expand';
 
 export function App() {
   const advanceDay = useGameStore(s => s.advanceDay);
+  const advanceWeek = useGameStore(s => s.advanceWeek);
   const modalOpen = useGameStore(s => s.modalOpen);
   const loadSavedGame = useGameStore(s => s.loadSavedGame);
   const inSeason = useIsInSeason();
@@ -101,17 +103,30 @@ export function App() {
             <div className="space-y-4">
               <Dashboard />
               <PricingPanel />
-              <button
-                onClick={advanceDay}
-                disabled={modalOpen}
-                className={`w-full py-4 rounded-xl text-lg font-bold transition-all shadow-lg
-                  ${modalOpen ? 'bg-[#5c4033]/50 text-[#5c4033] cursor-not-allowed'
-                    : inSeason ? 'bg-[#c9a961] hover:bg-[#a8863c] text-[#1a4d2e] active:scale-[0.98] cursor-pointer'
-                    : 'bg-[#5c4033] hover:bg-[#3d2b1f] text-[#f5efe0] active:scale-[0.98] cursor-pointer'
-                  }`}
-              >
-                {inSeason ? '⛳ Advance Day' : '❄️ Advance Day (Off Season)'}
-              </button>
+              <div className="grid grid-cols-2 gap-2">
+                <button
+                  onClick={advanceDay}
+                  disabled={modalOpen}
+                  className={`py-4 rounded-xl text-base font-bold transition-all shadow-lg
+                    ${modalOpen ? 'bg-[#5c4033]/50 text-[#5c4033] cursor-not-allowed'
+                      : inSeason ? 'bg-[#c9a961] hover:bg-[#a8863c] text-[#1a4d2e] active:scale-[0.98] cursor-pointer'
+                      : 'bg-[#5c4033] hover:bg-[#3d2b1f] text-[#f5efe0] active:scale-[0.98] cursor-pointer'
+                    }`}
+                >
+                  {inSeason ? '⛳ 1 Day' : '❄️ 1 Day'}
+                </button>
+                <button
+                  onClick={advanceWeek}
+                  disabled={modalOpen}
+                  className={`py-4 rounded-xl text-base font-bold transition-all shadow-lg
+                    ${modalOpen ? 'bg-[#5c4033]/50 text-[#5c4033] cursor-not-allowed'
+                      : inSeason ? 'bg-[#a8863c] hover:bg-[#8a6c2a] text-[#1a4d2e] active:scale-[0.98] cursor-pointer'
+                      : 'bg-[#3d2b1f] hover:bg-[#2a1a10] text-[#f5efe0] active:scale-[0.98] cursor-pointer'
+                    }`}
+                >
+                  ⏩ 7 Days
+                </button>
+              </div>
               <ProgressPanel />
             </div>
           </div>
@@ -120,27 +135,7 @@ export function App() {
         {tab === 'manage' && (
           <div className="max-w-lg mx-auto space-y-4">
             {activePanel === 'hire' ? <HirePanel /> : <StaffPanel />}
-
-            {/* Buildings status */}
-            <div className="bg-[#f5efe0] border border-[#c9a961]/50 rounded-xl p-5 shadow-md space-y-3">
-              <h3 className="font-serif text-[#1a4d2e] font-bold text-base uppercase tracking-wide">Facilities</h3>
-              {course.buildings.length === 0 ? (
-                <p className="text-sm text-[#5c4033] italic text-center py-3">No facilities built yet. Use the Course tab to build.</p>
-              ) : (
-                course.buildings.map(b => (
-                  <div key={b.id} className="flex justify-between items-center bg-[#ede3cc] rounded-lg px-3 py-2">
-                    <div>
-                      <p className="font-semibold text-[#1a4d2e] text-sm capitalize">{b.type.replace('_', ' ')}</p>
-                      <p className="text-xs text-[#5c4033]">${b.dailyUpkeep}/day upkeep</p>
-                    </div>
-                    {b.completesOnDay
-                      ? <span className="text-xs text-[#c9a961] font-semibold">🔨 Building…</span>
-                      : <span className="text-xs text-[#2d6e4e] font-semibold">✓ Open</span>
-                    }
-                  </div>
-                ))
-              )}
-            </div>
+            <BuildingsPanel />
           </div>
         )}
 

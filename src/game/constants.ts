@@ -22,8 +22,8 @@ export const WEATHER_MULTIPLIER: Record<Weather, number> = {
   cold: 0.5,
 };
 
-export const CONDITION_DEMAND_FLOOR = 0.5;
-export const REPUTATION_DEMAND_FLOOR = 0.6;
+export const CONDITION_DEMAND_FLOOR = 0.25; // condition 0 = only 25% of normal demand
+export const REPUTATION_DEMAND_FLOOR = 0.5;
 
 export const MAINTENANCE_COST: Record<MaintenanceLevel, number> = {
   none: 0,
@@ -42,7 +42,7 @@ export const FIXED_DAILY_EXPENSE = 35;
 export const OFFSEASON_DAILY_EXPENSE = 18;
 
 export const REP_GAIN_PER_HAPPY_ROUND = 0.08;
-export const REP_LOSS_BAD_CONDITION = 0.5;
+export const REP_LOSS_BAD_CONDITION = 1.2;  // was 0.5 — bad conditions tank rep fast
 export const REP_LOSS_BAD_WEATHER_OPEN = 0.3;
 
 export const PHASE2_REP_REQUIRED = 55;

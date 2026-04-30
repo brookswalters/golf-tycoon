@@ -72,6 +72,7 @@ interface GameStore extends GameState {
   selectedHole: number | null;
   activePanel: 'none' | 'staff' | 'build' | 'expand' | 'hire';
   advanceDay: () => void;
+  advanceWeek: () => void;
   closeModal: () => void;
   setGreenFee: (fee: number) => void;
   setBackNineFee: (fee: number) => void;
@@ -154,6 +155,44 @@ export const useGameStore = create<GameStore>((set, get) => ({
     nextState.unlocks = checkUnlocks(nextState);
     if (state.settings.autoSave) saveGame(nextState);
     set({ ...nextState, lastDayResult: result, modalOpen: true });
+  },
+
+  // Simulate 7 days silently, show only the last day's report
+  advanceWeek: () => {
+    let current = get();
+    let lastResult = null;
+    for (let i = 0; i < 7; i++) {
+      const weather = generateWeather(current.date);
+      const result = simulateDay(current, weather);
+      const course = current.courses.find(c => c.id === current.activeCourseId)!;
+      let updatedCourse = completeConstruction(course, current.day);
+      updatedCourse = applyHoleConditions(updatedCourse, result.conditionChange, current);
+      const updatedHoles = updatedCourse.holes.map(h =>
+        h.constructionCompletesOnDay && h.constructionCompletesOnDay <= current.day
+          ? { ...h, constructionCompletesOnDay: undefined, condition: 70 }
+          : h
+      );
+      const allOpen = updatedHoles.filter(h => h.number >= 10).length === 9
+        && updatedHoles.filter(h => h.number >= 10).every(h => !h.constructionCompletesOnDay);
+      updatedCourse = { ...updatedCourse, holes: updatedHoles, condition: computeCourseCondition(updatedHoles), reputation: result.reputationAfter, has18Holes: allOpen || updatedCourse.has18Holes };
+      const nextDate = new Date(current.date);
+      nextDate.setDate(nextDate.getDate() + 1);
+      const needsRefresh = (current.day - current.candidatePoolRefreshedDay) >= CANDIDATE_AUTO_REFRESH_DAYS;
+      current = {
+        ...current,
+        day: current.day + 1,
+        date: nextDate,
+        cash: result.cashAfter,
+        courses: current.courses.map(c => c.id === course.id ? updatedCourse : c),
+        history: [...current.history.slice(-89), result],
+        candidatePool: needsRefresh ? generateCandidatePool() : current.candidatePool,
+        candidatePoolRefreshedDay: needsRefresh ? current.day : current.candidatePoolRefreshedDay,
+      };
+      current.unlocks = checkUnlocks(current);
+      lastResult = result;
+    }
+    if (current.settings.autoSave) saveGame(current);
+    set({ ...current, lastDayResult: lastResult, modalOpen: true });
   },
 
   closeModal: () => set({ modalOpen: false }),

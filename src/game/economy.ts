@@ -26,11 +26,18 @@ export function isInSeason(date: Date): boolean {
   return afterStart && beforeEnd;
 }
 
+// Seeded from date so forecast is stable across re-renders
+function seededRand(seed: number): number {
+  const x = Math.sin(seed + 1) * 10000;
+  return x - Math.floor(x);
+}
+
 export function generateWeather(date: Date): Weather {
   const month = date.getMonth();
   const weights = MONTHLY_WEATHER_WEIGHTS[month] ?? [0.30, 0.30, 0.20, 0.05, 0.15];
   const types: Weather[] = ['sunny', 'cloudy', 'rainy', 'stormy', 'cold'];
-  const rand = Math.random();
+  const seed = date.getFullYear() * 10000 + (date.getMonth() + 1) * 100 + date.getDate();
+  const rand = seededRand(seed);
   let cumulative = 0;
   for (let i = 0; i < weights.length; i++) {
     cumulative += weights[i];
