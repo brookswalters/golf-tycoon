@@ -11,6 +11,7 @@ export interface Hole {
   yardage: number;
   condition: number; // 0-100
   signature: boolean;
+  constructionCompletesOnDay?: number; // undefined = built, set = under construction
 }
 
 export interface Building {
@@ -19,6 +20,7 @@ export interface Building {
   level: number;
   dailyUpkeep: number;
   builtDay: number;
+  completesOnDay?: number; // undefined = complete, set = under construction
 }
 
 export interface Staff {
@@ -28,6 +30,8 @@ export interface Staff {
   skill: number; // 0-100
   weeklyWage: number;
   hiredDay: number;
+  raisedOnDay?: number;
+  lockedUntilDay?: number; // raised staff are retained until this day
 }
 
 export interface Course {
@@ -37,11 +41,21 @@ export interface Course {
   holes: Hole[];
   buildings: Building[];
   staff: Staff[];
-  condition: number;      // 0-100, derived from hole conditions
-  prestige: number;       // 0-1000
-  reputation: number;     // 0-100, rolling customer satisfaction
+  condition: number;     // derived: avg of hole conditions
+  prestige: number;      // 0-1000
+  reputation: number;    // 0-100
   greenFee: number;
+  backNineFee: number;   // separate back-9 rate (active after 18-hole expansion)
   maintenanceLevel: MaintenanceLevel;
+  has18Holes: boolean;   // true once back 9 is fully open
+}
+
+export interface ArchetypeBreakdown {
+  local: number;
+  senior: number;
+  junior: number;
+  serious: number;
+  tourist: number;
 }
 
 export interface DayResult {
@@ -49,8 +63,14 @@ export interface DayResult {
   date: string;
   weather: Weather;
   roundsPlayed: number;
+  archetypeBreakdown: ArchetypeBreakdown;
   revenue: number;
+  greenFeeRevenue: number;
+  buildingRevenue: number;
+  lessonsRevenue: number;
+  rangeRevenue: number;
   expenses: number;
+  payrollDeducted: number;
   net: number;
   conditionBefore: number;
   conditionAfter: number;
@@ -63,6 +83,15 @@ export interface DayResult {
   notes: string[];
 }
 
+export interface CandidateStaff {
+  id: string;
+  role: StaffRole;
+  name: string;
+  skill: number;
+  weeklyWage: number;
+  bio: string;
+}
+
 export interface GameState {
   day: number;
   date: Date;
@@ -70,6 +99,8 @@ export interface GameState {
   courses: Course[];
   activeCourseId: string;
   history: DayResult[];
+  candidatePool: CandidateStaff[];
+  candidatePoolRefreshedDay: number;
   unlocks: {
     phase2: boolean;
     phase3: boolean;

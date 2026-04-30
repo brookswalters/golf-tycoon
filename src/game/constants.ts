@@ -63,3 +63,39 @@ export const MONTHLY_WEATHER_WEIGHTS: Record<number, number[]> = {
   8:  [0.40, 0.30, 0.18, 0.07, 0.05], // September
   9:  [0.25, 0.30, 0.22, 0.05, 0.18], // October
 };
+
+// ── Phase 2 ──────────────────────────────────────────────────────────────────
+
+// 18-hole expansion
+export const EXPANSION_FULL_COST = 35000;
+export const EXPANSION_FULL_DAYS = 60;
+export const EXPANSION_BATCH_COST = 13000;
+export const EXPANSION_BATCH_DAYS = 25;
+export const EXPANSION_DEMAND_MULTIPLIER = 1.6;
+export const EXPANSION_FEE_CEILING = 90;
+export const BACK_NINE_DEFAULT_FEE = 25;
+
+// Signature hole
+export const SIGNATURE_HOLE_COST = 2000;
+export const SIGNATURE_HOLE_DECAY_REDUCTION = 0.4; // 40% less wear
+export const SIGNATURE_HOLE_REP_BONUS = 0.05;     // per day when condition > 80
+
+// Buildings
+export const BUILDINGS: Record<string, { cost: number; days: number; dailyUpkeep: number; label: string }> = {
+  driving_range: { cost: 18000, days: 30, dailyUpkeep: 45, label: 'Driving Range' },
+  pro_shop:      { cost: 9000,  days: 15, dailyUpkeep: 25, label: 'Pro Shop' },
+  snack_bar:     { cost: 6500,  days: 12, dailyUpkeep: 30, label: 'Snack Bar' },
+};
+
+// Staff
+export const SUPERINTENDENT_SIGNING_BONUS = 1500;
+export const PRO_SIGNING_BONUS = 2000;
+export const CANDIDATE_REFRESH_COST = 200;
+export const CANDIDATE_AUTO_REFRESH_DAYS = 14;
+export const PAYROLL_INTERVAL_DAYS = 7;
+export const FIRE_REP_PENALTY = 3; // rep hit for firing skill 70+
+
+// Phase 3 unlock thresholds
+export const PHASE3_REP_REQUIRED = 75;
+export const PHASE3_CASH_REQUIRED = 80000;
+export const PHASE3_BUILDINGS_REQUIRED = 2;
